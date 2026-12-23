@@ -1,0 +1,92 @@
+[
+  {
+    "start": "New Zealand",
+    "target": "Real Madrid CF",
+    "route": [
+      "New Zealand",
+      "Association football",
+      "Real Madrid CF"
+    ]
+  },
+  {
+    "start": "Leonardo DiCaprio",
+    "target": "Paris",
+    "route": [
+      "Leonardo DiCaprio",
+      "Howard Hughes",
+      "Paris"
+    ]
+  },
+  {
+    "start": "Japan",
+    "target": "The Beatles",
+    "route": [
+      "Japan",
+      "Haruki Murakami",
+      "The Beatles"
+    ]
+  },
+  {
+    "start": "Quentin Tarantino",
+    "target": "Italy",
+    "route": [
+      "Quentin Tarantino",
+      "Anime",
+      "Italy"
+    ]
+  },
+  {
+    "start": "Madonna",
+    "target": "Egypt",
+    "route": [
+      "Madonna",
+      "Cocacolonization",
+      "Egypt"
+    ]
+  },
+  {
+    "start": "Brazil",
+    "target": "Hollywood, Los Angeles",
+    "route": [
+      "Brazil",
+      "Academy Awards",
+      "Hollywood, Los Angeles"
+    ]
+  },
+  {
+    "start": "Tom Hanks",
+    "target": "Moon",
+    "route": [
+      "Tom Hanks",
+      "Astronaut",
+      "Moon"
+    ]
+  },
+  {
+    "start": "Iceland",
+    "target": "Elvis Presley",
+    "route": [
+      "Iceland",
+      "Coca-Cola",
+      "Elvis Presley"
+    ]
+  },
+  {
+    "start": "Steven Spielberg",
+    "target": "Berlin",
+    "route": [
+      "Steven Spielberg",
+      "Brussels",
+      "Berlin"
+    ]
+  },
+  {
+    "start": "Freddie Mercury",
+    "target": "India",
+    "route": [
+      "Freddie Mercury",
+      "Disco",
+      "India"
+    ]
+  }
+]
