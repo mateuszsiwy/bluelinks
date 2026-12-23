@@ -88,5 +88,59 @@
       "Disco",
       "India"
     ]
+  },
+  {
+    "start": "Australia",
+    "target": "Marilyn Monroe",
+    "route": [
+      "Australia",
+      "Culture of the United States",
+      "Marilyn Monroe"
+    ]
+  },
+  {
+    "start": "Christopher Nolan",
+    "target": "Tokyo",
+    "route": [
+      "Christopher Nolan",
+      "Batman Begins",
+      "Tokyo"
+    ]
+  },
+  {
+    "start": "Lionel Messi",
+    "target": "Rome",
+    "route": [
+      "Lionel Messi",
+      "2010 FIFA World Cup",
+      "Rome"
+    ]
+  },
+  {
+    "start": "Canada",
+    "target": "Michael Jackson",
+    "route": [
+      "Canada",
+      "Music video",
+      "Michael Jackson"
+    ]
+  },
+  {
+    "start": "Arnold Schwarzenegger",
+    "target": "Vienna",
+    "route": [
+      "Arnold Schwarzenegger",
+      "Batman & Robin (film)",
+      "Vienna"
+    ]
+  },
+  {
+    "start": "Bob Marley",
+    "target": "Africa",
+    "route": [
+      "Bob Marley",
+      "British Army",
+      "Africa"
+    ]
   }
 ]
