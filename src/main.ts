@@ -1,3 +1,5 @@
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/permanent-marker';
 import './style.css';
 import { fetchArticle, fetchSummaries, type Article, type Summary } from './wiki.ts';
 import { formatTime, loadGame, puzzleFor, saveGame, stats, todayNumber, trail, type Game } from './state.ts';
@@ -34,7 +36,8 @@ function show(...nodes: Child[]) {
   window.scrollTo(0, 0);
 }
 
-const brand = () => h('p', { class: 'brand' }, h('strong', {}, 'Bluelinks'), ` No. ${number}`);
+const brand = () => h('p', { class: 'brand' },
+  h('img', { src: './favicon.svg', alt: '', width: 40, height: 40 }), h('strong', {}, 'Handshakes'), h('span', {}, `No. ${number}`));
 
 const credit = () =>
   h('footer', { class: 'credit' },
@@ -48,26 +51,28 @@ const credit = () =>
 
 function endpoint(label: string, info: Summary, kind: string) {
   return h('section', { class: `endpoint ${kind}` },
-    info.image ? h('img', { src: info.image, alt: '' }) : h('div', { class: 'noimg', 'aria-hidden': 'true' }, info.title[0]),
-    h('div', {},
-      h('p', { class: 'label' }, label),
-      h('h2', {}, info.title),
-      h('p', {}, info.description || info.extract)));
+    h('p', { class: 'hello' }, h('b', { 'aria-hidden': 'true' }, 'Hello'), label),
+    h('div', { class: 'who' },
+      info.image ? h('img', { src: info.image, alt: '' }) : h('div', { class: 'noimg', 'aria-hidden': 'true' }, info.title[0]),
+      h('div', {},
+        h('h2', {}, info.title),
+        h('p', {}, info.description || info.extract))));
 }
 
 function showIntro() {
   show(h('main', { class: 'page' },
     brand(),
-    h('h1', {}, 'Get from here to there using only the links.'),
+    h('h1', {}, 'Introduce these two.'),
+    h('p', { class: 'lead' }, 'Get from one Wikipedia article to the other using only the links inside them. Every click is a handshake.'),
     h('div', { class: 'endpoints' },
       endpoint('Start', startInfo, 'from'),
       endpoint('Destination', targetInfo, 'to')),
     h('button', { class: 'primary', onclick: startGame }, 'Start the clock'),
     h('ul', { class: 'rules' },
       h('li', {}, 'Click links inside articles until you reach the destination.'),
-      h('li', {}, 'Fewest clicks wins. Time breaks ties.'),
-      h('li', {}, 'Going back is allowed, but it counts as a click.'),
-      h('li', {}, 'Everyone gets the same route. A new one arrives at midnight.')),
+      h('li', {}, 'Fewest handshakes wins. Time breaks ties.'),
+      h('li', {}, 'Going back is allowed, but it counts as a handshake.'),
+      h('li', {}, 'Everyone gets the same pair. A new one arrives at midnight.')),
     credit()));
 }
 
@@ -125,7 +130,7 @@ function showPlay() {
 
 function renderArticle(hash = '') {
   const path = trail(startInfo.title, game!.steps);
-  bar.clicks.textContent = plural(game!.steps.length, 'click');
+  bar.clicks.textContent = plural(game!.steps.length, 'handshake');
   bar.back.disabled = path.length < 2;
   bar.route.replaceChildren(...path.map((t) => h('li', {}, t)));
   bar.route.scrollLeft = bar.route.scrollWidth;
@@ -170,7 +175,7 @@ async function go(title: string, hash = '', link?: HTMLElement) {
     saveGame(number, game!);
     renderArticle(hash);
   } catch {
-    bar.note.textContent = `Could not open ${title}. The click was not counted, so try again.`;
+    bar.note.textContent = `Could not open ${title}. The handshake was not counted, so try again.`;
   } finally {
     busy = false;
     link?.classList.remove('loading');
@@ -230,13 +235,13 @@ function routeList(titles: { title: string; back?: boolean }[], reached: boolean
 
 function shareText() {
   const g = game!;
-  const score = g.gaveUp ? 'Did not arrive' : `${plural(g.steps.length, 'click')} in ${formatTime(elapsed())}`;
-  const squares = g.steps.map((s) => (s.back ? '↩️' : '🟦')).join('');
+  const score = g.gaveUp ? 'Did not arrive' : `${plural(g.steps.length, 'handshake')} in ${formatTime(elapsed())}`;
+  const shakes = g.steps.map((s) => (s.back ? '↩️' : '🤝')).join('');
   return [
-    `Bluelinks No. ${number}`,
+    `Handshakes No. ${number}`,
     `${startInfo.title} → ${targetInfo.title}`,
     `${score} (best known: ${bestClicks})`,
-    squares + (g.gaveUp ? '🏳️' : '🏁'),
+    shakes + (g.gaveUp ? '🏳️' : '🏁'),
     location.origin + location.pathname,
   ].join('\n');
 }
@@ -262,12 +267,12 @@ function showResult() {
   const g = game!;
   const clicks = g.steps.length;
   const s = stats(number);
-  const headline = g.gaveUp ? 'Not today.' : `${plural(clicks, 'click')} in ${formatTime(elapsed())}.`;
+  const headline = g.gaveUp ? 'Not today.' : `${plural(clicks, 'handshake')} in ${formatTime(elapsed())}.`;
   const verdict = g.gaveUp
-    ? `${targetInfo.title} can be reached in ${plural(bestClicks, 'click')}.`
+    ? `${targetInfo.title} can be reached in ${plural(bestClicks, 'handshake')}.`
     : clicks < bestClicks ? 'You beat the best route we knew about.'
     : clicks === bestClicks ? 'That matches the best known route.'
-    : `The best known route takes ${plural(bestClicks, 'click')}.`;
+    : `The best known route takes ${plural(bestClicks, 'handshake')}.`;
   const stat = (value: string | number, label: string) => h('div', {}, h('dt', {}, label), h('dd', {}, String(value)));
   const countdown = h('span', { class: 'num' });
 
@@ -280,7 +285,7 @@ function showResult() {
       h('section', {}, h('h2', {}, 'Your route'), routeList([{ title: startInfo.title }, ...g.steps], !g.gaveUp)),
       h('section', {}, h('h2', {}, 'Best known route'), routeList(puzzle.route.map((title) => ({ title })), true))),
     h('dl', { class: 'stats' },
-      stat(s.solved, 'Solved'), stat(s.streak, 'Streak'), stat(s.best, 'Best streak'), stat(s.average, 'Average clicks')),
+      stat(s.solved, 'Solved'), stat(s.streak, 'Streak'), stat(s.best, 'Best streak'), stat(s.average, 'Average handshakes')),
     h('p', {}, 'Next route in ', countdown),
     credit()));
 

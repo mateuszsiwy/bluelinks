@@ -1,6 +1,7 @@
-# Bluelinks
+# Handshakes
 
 A daily game: get from one Wikipedia article to another using only the links inside articles.
+Every link clicked is one handshake, and the fewest handshakes wins.
 It is a static site. Articles are loaded straight from Wikipedia by the browser, and progress is kept in `localStorage`.
 
 ## Run

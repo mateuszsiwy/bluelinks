@@ -10,6 +10,7 @@ export interface Game {
 }
 
 const LAUNCH = Date.UTC(2026, 11, 23); // the day of puzzle #1
+// The game's former name. Renaming the key would wipe players' saved games and streaks.
 const KEY = 'bluelinks:game:';
 
 /** Puzzle number for the player's local calendar date. */
